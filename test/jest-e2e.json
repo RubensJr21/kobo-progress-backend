@@ -1,0 +1,15 @@
+{
+  "moduleFileExtensions": ["js", "json", "ts"],
+  "rootDir": ".",
+  "moduleNameMapper": {
+    "^@auth/(.*)$": "<rootDir>/../src/auth/$1",
+    "^@families/(.*)$": "<rootDir>/../src/families/$1",
+    "^@shared/(.*)$": "<rootDir>/../src/shared/$1",
+    "^@source-form/(.*)$": "<rootDir>/../src/source-form/$1"
+  },
+  "testEnvironment": "node",
+  "testRegex": ".e2e-spec.ts$",
+  "transform": {
+    "^.+\\.(t|j)s$": "ts-jest"
+  }
+}
