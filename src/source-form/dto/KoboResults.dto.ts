@@ -11,16 +11,17 @@ export class KoboResultsDto {
   'group_DadosBasicos/Dt_Coleta': string;
 
   @IsString()
-  'group_DadosBasicos/group_localizacao/municipio': string;
+  'group_localizacao/municipio': string;
 
   @IsString()
-  'group_DadosBasicos/group_localizacao/geo_Localizacao': string;
+  'group_localizacao/geo_Localizacao': string;
 
   @IsString()
   'group_ProgTransfRenda/bool_CadUnico': string;
 
   @IsString()
-  'group_ProgTransfRenda/dt_CadUnico': string;
+  @IsOptional()
+  'group_ProgTransfRenda/dt_CadUnico': string | undefined;
 
   @IsString()
   'group_ProgTransfRenda/integer_PBF': string;

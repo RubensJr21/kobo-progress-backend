@@ -3,6 +3,7 @@ import { Roles } from '@auth/decorators/roles.decorator';
 import { LoggedUser } from '@auth/dto/playload.dto';
 import { AuthGuard } from '@auth/guards/auth.guard';
 import { RolesGuard } from '@auth/guards/roles.guard';
+import { UserRoles } from '@auth/users/user/enums/user-roles.enum';
 import {
   Body,
   Controller,
@@ -11,8 +12,7 @@ import {
   Post,
   UseGuards,
 } from '@nestjs/common';
-import { UserRoles } from '@shared/users/enum/user-roles.enum';
-import { RegisterFormLinkDto } from './dto/registerFormLink.dto';
+import { RegisterFormIdDto } from './dto/registerFormId.dto';
 import { SourceFormService } from './source-form.service';
 
 @Controller('source-form')
@@ -23,15 +23,15 @@ export class SourceFormController {
   @Post('')
   @HttpCode(HttpStatus.CREATED)
   @Roles(UserRoles.ADMIN, UserRoles.MANAGER)
-  registerFormLink(
-    @Body() body: RegisterFormLinkDto,
+  registerFormId(
+    @Body() body: RegisterFormIdDto,
     @CurrentUser() user: LoggedUser,
   ) {
-    return this.sourceFormService.registerFormLink(body.new_link, user);
+    return this.sourceFormService.registerFormId(body.new_id, user);
   }
 
   @Post('/sync')
-  @HttpCode(HttpStatus.NO_CONTENT)
+  // @HttpCode(HttpStatus.NO_CONTENT)
   @Roles(UserRoles.ADMIN, UserRoles.MANAGER)
   syncCurrentForm() {
     return this.sourceFormService.syncCurrentForm();

@@ -1,25 +1,17 @@
 import { LoggedUser } from '@auth/dto/playload.dto';
+import { UserRoles } from '@auth/users/user/enums/user-roles.enum';
+import { Family } from '@families/entities/family.entity';
+import { FamiliesService } from '@families/families.service';
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
-import { UserRoles } from '@shared/users/enum/user-roles.enum';
-import { UsersService } from '@shared/users/users.service';
 import { DataSource, Repository } from 'typeorm';
-import { FamilyAnalystAssignment } from './entities/family-analyst-assignment.entity';
-import { Family } from './entities/family.entity';
-import { FamiliesService } from './families.service';
 
 describe('FamiliesService', () => {
   let service: FamiliesService;
-  let mockAssignmentRepository: Partial<Repository<FamilyAnalystAssignment>>;
   let mockFamilyRepository: Partial<Repository<Family>>;
-  let mockUsersService: Partial<UsersService>;
   let mockDataSource: Partial<DataSource>;
 
   beforeEach(async () => {
-    mockAssignmentRepository = {
-      /* por enquanto vazio */
-    };
-
     mockFamilyRepository = {
       find: jest.fn(),
       createQueryBuilder: jest.fn(() => ({
@@ -30,10 +22,6 @@ describe('FamiliesService', () => {
       })) as unknown as Repository<Family>['createQueryBuilder'],
     };
 
-    mockUsersService = {
-      /*vaxio por enquanto */
-    };
-
     mockDataSource = {
       /* vazio por enquanto */
     };
@@ -42,16 +30,8 @@ describe('FamiliesService', () => {
       providers: [
         FamiliesService,
         {
-          provide: getRepositoryToken(FamilyAnalystAssignment),
-          useValue: mockAssignmentRepository,
-        },
-        {
           provide: getRepositoryToken(Family),
           useValue: mockFamilyRepository,
-        },
-        {
-          provide: UsersService,
-          useValue: mockUsersService,
         },
         {
           provide: DataSource,

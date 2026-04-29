@@ -1,5 +1,5 @@
+import { UserRoles } from '@auth/users/user/enums/user-roles.enum';
 import { HttpStatus, INestApplication } from '@nestjs/common';
-import { UserRoles } from '@shared/users/enum/user-roles.enum';
 import request from 'supertest';
 import { App } from 'supertest/types';
 import { get_app } from './.config';

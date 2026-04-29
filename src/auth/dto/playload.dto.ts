@@ -1,4 +1,4 @@
-import { UserRoles } from '@shared/users/enum/user-roles.enum';
+import { UserRoles } from '@auth/users/user/enums/user-roles.enum';
 
 export class PayloadDTO {
   sub: string;

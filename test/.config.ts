@@ -2,12 +2,12 @@ import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { Response } from 'supertest';
 import { App } from 'supertest/types';
+import { AppModule } from '../src/app.module';
 import { AppService } from '../src/app.service';
-import { AppTestModule } from './app.module.spec';
 
 export async function get_app(): Promise<INestApplication<App>> {
   const moduleRef = await Test.createTestingModule({
-    imports: [AppTestModule],
+    imports: [AppModule],
   }).compile();
 
   const app = moduleRef.createNestApplication();

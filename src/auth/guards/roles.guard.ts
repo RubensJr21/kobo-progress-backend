@@ -1,6 +1,6 @@
+import { UserRoles } from '@auth/users/user/enums/user-roles.enum';
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { UserRoles } from '@shared/users/enum/user-roles.enum';
 import { Request } from 'express';
 import { ROLES_KEY } from '../decorators/roles.decorator';
 import { PayloadDTO } from '../dto/playload.dto';

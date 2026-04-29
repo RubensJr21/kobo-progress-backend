@@ -1,8 +1,8 @@
 import { HttpModule } from '@nestjs/axios';
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { AppConfigModule } from '@shared/app-config/app-config.module';
-import { SourceForm } from './entities/sourceForm.entity';
+import { AppConfigModule } from '../app-config/app-config.module';
+import { SubmissionsForm } from './entities/submissionsForm.entity';
 import { SourceFormController } from './source-form.controller';
 import { SourceFormService } from './source-form.service';
 
@@ -12,7 +12,7 @@ import { SourceFormService } from './source-form.service';
       timeout: 5000,
       maxRedirects: 5,
     }),
-    TypeOrmModule.forFeature([SourceForm]),
+    TypeOrmModule.forFeature([SubmissionsForm]),
     AppConfigModule,
   ],
   controllers: [SourceFormController],
